@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AB Computer — Power Meets Precision</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#FFFFFF;
+  --panel:#F5F7FA;
+  --text:#0A0A0A;
+  --muted:#5F6368;
+  --line:rgba(10,10,10,.12);
+  --accent:#2563EB;
+  --hover:#2563EB;
+  --yellow:#42aaf4;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg); color:var(--text);
+  font-family:"DM Sans",sans-serif; overflow-x:hidden;}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font-family:inherit;
+}
+
+.nav{
+  position:fixed; top:0; left:0; width:100%; z-index:20;
+  padding:22px 5vw; display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid transparent;
+  transition:.3s;
+}
+.nav.scrolled{background:rgba(0, 0, 0, 0.88);backdrop-filter:blur(18px);border-color:var(--line)}
+.nav.scrolled .logo{color:#fff}
+.nav.scrolled .links{color:#c8ccd2}
+.nav.scrolled .menu{color:#fff}
+.logo{font-family:"Space Grotesk";font-weight:700;letter-spacing:-.05em;font-size:1.35rem;transition:.3s}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:34px;color:var(--muted);font-size:.9rem;transition:.3s}
+.links a{transition:.2s}.links a:hover{color:var(--hover)}
+.nav-cta{
+  background:var(--accent);color:#1d1c1c;padding:12px 18px;border-radius:4px;
+  font-weight:700;font-size:.82rem;
+}
+.menu{display:none;border:0;background:none;color:var(--text);font-size:1.5rem;cursor:pointer;transition:.3s}
+
+.mobile-menu{
+  position:fixed; top:0; right:0; height:100vh; width:min(320px,80vw);
+  background:#050609; z-index:30; padding:90px 30px 30px;
+  display:flex; flex-direction:column; gap:22px;
+  transform:translateX(100%); transition:transform .35s ease;
+}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu a{color:#e6e8eb; font-size:1.05rem; font-weight:600}
+.mobile-menu a:hover{color:var(--accent)}
+.mobile-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:25;
+  opacity:0; pointer-events:none; transition:opacity .35s ease;
+}
+.mobile-overlay.open{opacity:1; pointer-events:auto}
+.mobile-close{
+  position:absolute; top:24px; right:24px; background:none; border:0;
+  color:#fff; font-size:1.6rem; cursor:pointer;
+}
+
+.hero{
+  min-height:100vh; padding:145px 5vw 70px; display:grid;
+  grid-template-columns:1.05fr .95fr; align-items:center; gap:50px;
+  position:relative; isolation:isolate;
+}
+.hero:before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(circle at 76% 48%,rgba(37,99,235,.10),transparent 25%),
+    radial-gradient(circle at 20% 80%,rgba(10,10,10,.035),transparent 30%);
+}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;color:var(--accent);
+  text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;font-weight:700;margin-bottom:25px
+}
+.dot{width:7px;height:7px;background:var(--yellow);border-radius:50%;box-shadow:0 0 14px rgba(244,197,66,.55)}
+h1{
+  font-family:"Space Grotesk";font-size:clamp(4rem,8vw,8.6rem);
+  line-height:.84;letter-spacing:-.075em;max-width:850px
+}
+h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(10,10,10,.65)}
+.hero-copy{max-width:520px;margin-top:30px;color:var(--muted);font-size:1.02rem;line-height:1.7}
+.actions{display:flex;gap:13px;margin-top:34px}
+.btn{padding:15px 22px;border:1px solid var(--line);font-weight:700;font-size:.86rem;border-radius:4px;cursor:pointer;transition:.25s;display:inline-block}
+.btn.primary{background:var(--accent);color:#FFFFFF;border-color:var(--accent)}
+.btn.secondary:hover{background:var(--hover);color:#FFFFFF}
+
+.visual{
+  height:min(620px,70vh);min-height:470px;position:relative;
+  border:1px solid var(--line);overflow:hidden;background:var(--panel);
+}
+.visual:before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(10,10,10,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(10,10,10,.055) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+.visual-label{
+  position:absolute;top:18px;left:18px;font-size:.65rem;letter-spacing:.18em;color:var(--muted);
+}
+.orbit{
+  position:absolute;width:370px;height:370px;border:1px solid rgba(37,99,235,.22);
+  border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);
+  box-shadow:0 0 90px rgba(37,99,235,.06);
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;border-radius:50%;border:1px solid rgba(10,10,10,.12);
+}
+.orbit:before{inset:38px}.orbit:after{inset:88px}
+.core{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:145px;height:145px;background:var(--accent);color:#FFFFFF;
+  display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;
+  font-size:1.4rem;letter-spacing:-.05em;
+  box-shadow:0 0 90px rgba(37,99,235,.22);border:3px solid var(--yellow);
+  text-align:center;
+}
+.float{
+  position:absolute;background:rgba(255,255,255,.94);border:1px solid var(--line);
+  padding:13px 15px;font-size:.72rem;letter-spacing:.05em;backdrop-filter:blur(10px)
+}
+.f1{top:19%;left:7%}.f2{top:30%;right:6%}.f3{bottom:20%;left:8%}.f4{bottom:12%;right:10%}
+.number{
+  position:absolute;right:18px;bottom:18px;color:var(--muted);font-family:"Space Grotesk";font-size:.65rem
+}
+
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;animation:scroll 24s linear infinite;padding:19px 0}
+.ticker span{font-family:"Space Grotesk";font-size:.75rem;letter-spacing:.14em;color:var(--muted);margin:0 25px}
+.ticker b{color:var(--yellow);font-size:.65rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+.experience{
+  padding:130px 5vw 150px;display:grid;grid-template-columns:.75fr 1.25fr;gap:100px
+}
+.section-tag{color:var(--accent);font-size:.7rem;letter-spacing:.2em;font-weight:700;text-transform:uppercase}
+.experience h2{
+  font-family:"Space Grotesk";font-size:clamp(2.5rem,5vw,5rem);line-height:.95;
+  letter-spacing:-.06em;margin-top:18px
+}
+.experience-copy{font-size:1.15rem;line-height:1.7;color:var(--muted);max-width:700px}
+.experience-copy strong{color:var(--text)}
+.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);margin-top:55px}
+.mini-card{background:var(--bg);padding:28px;min-height:150px}
+.mini-card .big{font-family:"Space Grotesk";font-size:2rem;color:var(--accent);margin-bottom:15px}
+.mini-card p{color:var(--muted);font-size:.85rem;line-height:1.5}
+
+@media(max-width:900px){
+  .links{display:none}.nav-cta{display:none}.menu{display:block}
+  .hero{grid-template-columns:1fr;padding-top:125px}
+  .visual{height:500px;min-height:0}
+  .experience{grid-template-columns:1fr;gap:45px;padding-top:90px}
+}
+@media(max-width:560px){
+  .nav{padding:18px 5vw}
+  h1{font-size:clamp(3.5rem,18vw,5rem)}
+  .hero{padding-left:5vw;padding-right:5vw}
+  .hero-copy{font-size:.93rem}
+  .actions{flex-direction:column}
+  .btn{text-align:center}
+  .visual{height:420px}
+  .orbit{width:280px;height:280px}.core{width:115px;height:115px}
+  .float{font-size:.6rem;padding:10px}
+  .experience{padding-left:5vw;padding-right:5vw}
+}
+
+/* =====================================================
+   GENERAL SECTIONS
+===================================================== */
+
+.section{
+    width:min(1380px,92%);
+    margin:auto;
+    padding:120px 0;
+}
+
+.section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:48px;
+}
+
+.section-label{
+    color:#2b72ff;
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    margin-bottom:13px;
+}
+
+.section-title{
+    font-family:"Plus Jakarta Sans",sans-serif;
+    font-size:clamp(34px,4vw,58px);
+    line-height:1;
+    letter-spacing:-.055em;
+}
+
+.section-description{
+    max-width:420px;
+    color:#777e88;
+    line-height:1.65;
+    font-size:14px;
+}
+
+/* =====================================================
+   CATEGORY CARDS
+===================================================== */
+
+.categories{
+    background:#f6f8fa;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:1.35fr 1fr 1fr;
+    grid-template-rows:260px 260px;
+    gap:14px;
+}
+
+.category{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    background:#fff;
+    border:1px solid rgba(0,0,0,.06);
+    transition:.45s cubic-bezier(.2,.8,.2,1);
+}
+
+.category:hover{
+    transform:translateY(-7px);
+    box-shadow:var(--shadow);
+}
+
+.category:first-child{
+    grid-row:span 2;
+    background:#050609;
+    color:white;
+}
+
+.category-content{
+    position:absolute;
+    left:28px;
+    bottom:26px;
+    z-index:4;
+}
+
+.category h3{
+    font-size:21px;
+    letter-spacing:-.04em;
+    margin-bottom:7px;
+}
+
+.category p{
+    font-size:12px;
+    color:#858b94;
+}
+
+.category:first-child p{
+    color:#aeb5c0;
+}
+
+.category-arrow{
+    position:absolute;
+    right:24px;
+    bottom:24px;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#fff;
+    color:#111;
+    display:grid;
+    place-items:center;
+    z-index:5;
+    transition:.3s;
+}
+
+.category:hover .category-arrow{
+    transform:rotate(45deg);
+}
+
+.category-visual{
+    position:absolute;
+    inset:0;
+}
+
+.mac-visual{
+    background:
+        radial-gradient(circle at 50% 40%,rgba(43,114,255,.28),transparent 30%),
+        radial-gradient(circle at 80% 80%,rgba(0,200,255,.12),transparent 30%);
+}
+
+.mac-visual::before{
+    content:"";
+    position:absolute;
+    width:65%;
+    aspect-ratio:16/10;
+    left:17%;
+    top:17%;
+    border-radius:12px;
+    background:
+        radial-gradient(circle,#2b72ff,transparent 30%),
+        linear-gradient(135deg,#071126,#151a26);
+    border:5px solid #aeb4bb;
+    transform:rotate(-7deg);
+    box-shadow:0 30px 60px rgba(0,0,0,.4);
+}
+
+.gaming-visual{
+    background:
+        radial-gradient(circle at 70% 35%,rgba(43,114,255,.18),transparent 35%),
+        #fff;
+}
+
+.gaming-visual::before{
+    content:"";
+    position:absolute;
+    width:120px;
+    height:220px;
+    right:50px;
+    top:35px;
+    border-radius:15px;
+    background:linear-gradient(135deg,#15191f,#050609);
+    border:1px solid rgba(0,0,0,.15);
+    box-shadow:0 30px 50px rgba(0,0,0,.2);
+}
+
+.laptop-visual::before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:110px;
+    right:45px;
+    top:50px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#cfd4d9,#858b92);
+    transform:rotate(-8deg);
+    box-shadow:0 30px 50px rgba(0,0,0,.18);
+}
+
+.accessory-visual::before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:100px;
+    right:40px;
+    top:45px;
+    border-radius:16px;
+    background:#15181d;
+    box-shadow:0 25px 50px rgba(0,0,0,.18);
+}
+
+.accessory-visual::after{
+    content:"";
+    position:absolute;
+    width:130px;
+    height:6px;
+    right:65px;
+    top:94px;
+    border-radius:20px;
+    background:#2b72ff;
+    box-shadow:0 0 25px #2b72ff;
+}
+
+/* =====================================================
+   REAL PNG CATEGORY IMAGES
+===================================================== */
+
+.category-visual.image-visual{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    background:#f6f8fa;
+}
+
+.category-visual.image-visual::before{
+    content:"";
+    position:absolute;
+    width:75%;
+    aspect-ratio:1;
+    border-radius:50%;
+    background:rgba(43,114,255,.08);
+    filter:blur(35px);
+}
+
+.category-visual.image-visual img{
+    position:relative;
+    z-index:1;
+    width:82%;
+    height:82%;
+    object-fit:contain;
+    display:block;
+    transition:transform .55s cubic-bezier(.2,.8,.2,1);
+}
+
+.category:hover .category-visual.image-visual img{
+    transform:scale(1.055) translateY(-4px);
+}
+
+/* Keep the large Mac card dark while using the real PNG */
+.category:first-child .category-visual.image-visual{
+    background:#050609;
+}
+
+.category:first-child .category-visual.image-visual::before{
+    background:rgba(43,114,255,.16);
+}
+
+@media(max-width:560px){
+    .category-visual.image-visual img{
+        width:76%;
+        height:76%;
+    }
+}
+
+/* =====================================================
+   FEATURED PRODUCTS
+===================================================== */
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.product{
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    background:white;
+    transition:.4s ease;
+}
+
+.product:hover{
+    transform:translateY(-6px);
+    box-shadow:0 25px 60px rgba(0,0,0,.1);
+}
+
+.product-image{
+    height:280px;
+    background:#f4f6f8;
+    position:relative;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+}
+
+.product-image::before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:rgba(43,114,255,.1);
+    filter:blur(25px);
+}
+
+.product-shape{
+    position:relative;
+    z-index:2;
+    width:78%;
+    height:78%;
+    object-fit:contain;
+    transition:transform .4s ease;
+}
+
+.product:hover .product-shape{
+    transform:translateY(-4px) scale(1.03);
+}
+
+.product-info{
+    padding:22px;
+}
+
+.product-category{
+    color:#8b929b;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin-bottom:9px;
+}
+
+.product-name{
+    font-weight:700;
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+.product-spec{
+    color:#777e88;
+    font-size:11px;
+    line-height:1.6;
+    min-height:36px;
+}
+
+.product-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:18px;
+}
+
+.product-price{
+    font-size:15px;
+    font-weight:800;
+}
+
+.add{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:white;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.add:hover{
+    background:#050609;
+    color:white;
+}
+
+.add.added{
+    background:#050609;
+    color:white;
+}
+
+.add.contact-add{
+    font-size:15px;
+    font-weight:700;
+    display:grid;
+    place-items:center;
+}
+
+.add.contact-add:hover{
+    transform:translateY(-2px);
+}
+
+
+/* =====================================================
+   RIG SELECTOR
+===================================================== */
+
+.selector-section{
+    background:#050609;
+    color:white;
+    overflow:hidden;
+    position:relative;
+}
+
+.selector-section::before{
+    content:"";
+    position:absolute;
+    width:700px;
+    height:700px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(43,114,255,.16),transparent 65%);
+    top:-250px;
+    right:-150px;
+}
+
+.selector{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.selector-copy .section-label{
+    color:#4e8aff;
+}
+
+.selector-copy .section-title{
+    color:white;
+    max-width:600px;
+}
+
+.selector-copy p{
+    color:#8b929c;
+    line-height:1.7;
+    font-size:14px;
+    max-width:500px;
+    margin-top:25px;
+}
+
+.steps{
+    margin-top:35px;
+    display:flex;
+    gap:9px;
+}
+
+.step{
+    height:4px;
+    width:70px;
+    border-radius:10px;
+    background:#252a31;
+}
+
+.step.active{
+    background:#2b72ff;
+    box-shadow:0 0 15px rgba(43,114,255,.6);
+}
+
+.selector-box{
+    padding:30px;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:22px;
+    background:rgba(255,255,255,.035);
+    backdrop-filter:blur(15px);
+}
+
+.question{
+    color:#858d99;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    margin-bottom:18px;
+}
+
+.options{
+    display:grid;
+    gap:10px;
+}
+
+.option{
+    padding:18px;
+    border-radius:13px;
+    border:1px solid rgba(255,255,255,.09);
+    background:rgba(255,255,255,.025);
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:.3s;
+}
+
+.option:hover,
+.option.selected{
+    border-color:#2b72ff;
+    background:rgba(43,114,255,.09);
+}
+
+.option strong{
+    font-size:14px;
+}
+
+.option span{
+    color:#747d89;
+    font-size:11px;
+}
+
+.selector-result{
+    margin-top:20px;
+    padding:17px;
+    border-radius:13px;
+    background:#10141b;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.selector-result small{
+    color:#777f8c;
+}
+
+.selector-result strong{
+    color:#4e8aff;
+}
+
+/* =====================================================
+   TRUST
+===================================================== */
+
+.trust-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+}
+
+.trust{
+    padding:45px 30px;
+    border-right:1px solid var(--line);
+}
+
+.trust:last-child{
+    border-right:0;
+}
+
+.trust-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:#f2f5f8;
+    display:grid;
+    place-items:center;
+    margin-bottom:22px;
+    font-size:16px;
+}
+
+.trust h3{
+    font-size:15px;
+    margin-bottom:9px;
+}
+
+.trust p{
+    color:#7b828c;
+    font-size:12px;
+    line-height:1.6;
+}
+
+/* =====================================================
+   REVIEWS
+===================================================== */
+
+.reviews{
+    background:#f6f8fa;
+}
+
+.review-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:15px;
+}
+
+.review{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:30px;
+}
+
+.review:first-child{
+    background:#050609;
+    color:white;
+}
+
+.stars{
+    color:#2b72ff;
+    letter-spacing:3px;
+    margin-bottom:25px;
+}
+
+.review p{
+    font-size:15px;
+    line-height:1.7;
+    color:#676f79;
+    margin-bottom:30px;
+}
+
+.review:first-child p{
+    color:#b1b7c0;
+}
+
+.reviewer{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.avatar{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#2b72ff,#00c8ff);
+}
+
+.reviewer strong{
+    display:block;
+    font-size:12px;
+}
+
+.reviewer span{
+    color:#858c95;
+    font-size:10px;
+}
+
+
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+    padding: 150px 5vw 40px;
+    border-top: 1px solid var(--line);
+}
+
+
+/* =========================
+   HEADING
+========================= */
+
+.contact-heading {
+    max-width: 900px;
+}
+
+.contact-heading h2 {
+    font-family: "Space Grotesk";
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: .84;
+    letter-spacing: -.075em;
+    margin-top: 20px;
+}
+
+.contact-heading h2 span {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,.7);
+}
+
+.contact-heading p {
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-top: 32px;
+}
+
+
+/* =========================
+   LAYOUT
+========================= */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 90px;
+    margin-top: 100px;
+}
+
+
+/* =========================
+   CONTACT INFO
+========================= */
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.contact-location {
+    display: grid;
+    grid-template-columns: 45px 1fr;
+    gap: 20px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid var(--line);
+}
+
+.contact-index {
+    color: var(--accent);
+    font-family: "Space Grotesk";
+    font-size: .7rem;
+}
+
+.contact-label {
+    display: block;
+    color: var(--accent);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    margin-bottom: 12px;
+}
+
+.contact-location h3 {
+    font-family: "Space Grotesk";
+    font-size: 2rem;
+    letter-spacing: -.04em;
+}
+
+.contact-location p {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+
+/* =========================
+   PHONE / EMAIL / LOCATION
+========================= */
+
+.contact-details {
+    margin-top: 35px;
+}
+
+.contact-item {
+    display: grid;
+    grid-template-columns: 55px 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+    transition: .3s ease;
+}
+
+a.contact-item:hover {
+    padding-left: 8px;
+}
+
+a.contact-item:hover .contact-icon {
+    background: var(--accent);
+    color: #080808;
+}
+
+.contact-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    color: var(--accent);
+    font-family: "Space Grotesk";
+    font-size: 1rem;
+    transition: .3s ease;
+}
+
+.contact-item div span {
+    display: block;
+    color: #77736c;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    margin-bottom: 6px;
+}
+
+.contact-item strong {
+    font-family: "Space Grotesk";
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   MAP
+========================= */
+
+.contact-map {
+    border: 1px solid var(--line);
+    background: #0d0d0d;
+    overflow: hidden;
+}
+
+.map-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+    color: #77736c;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+}
+
+.map-top span:first-child {
+    color: var(--accent);
+}
+
+.map-frame {
+    position: relative;
+    height: 520px;
+    background: #151515;
+    overflow: hidden;
+}
+
+.map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(100%) contrast(1.05);
+}
+
+.map-label {
+    position: absolute;
+    left: 25px;
+    bottom: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 15px;
+
+    background: rgba(8,8,8,.9);
+    border: 1px solid var(--line);
+
+    backdrop-filter: blur(10px);
+
+    color: white;
+
+    font-family: "Space Grotesk";
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.map-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--accent);
+}
+
+
+/* =========================
+   MAP ADDRESS
+========================= */
+
+.map-address {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 30px;
+    padding: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.map-address span {
+    display: block;
+    color: #77736c;
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    margin-bottom: 7px;
+}
+
+.map-address strong {
+    font-family: "Space Grotesk";
+    font-size: .85rem;
+    color: white;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.contact-footer {
+    margin-top: 100px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #55524d;
+
+    font-family: "Space Grotesk";
+    font-size: .6rem;
+    letter-spacing: .12em;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 70px;
+    }
+
+    .contact-heading h2 {
+        font-size: clamp(4rem, 14vw, 6rem);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 560px) {
+
+    .contact {
+        padding: 100px 5vw 30px;
+    }
+
+    .contact-layout {
+        margin-top: 70px;
+    }
+
+    .map-frame {
+        height: 380px;
+    }
+
+    .map-top {
+        padding: 15px;
+        font-size: .55rem;
+    }
+
+    .map-address {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .map-label {
+        left: 15px;
+        bottom: 15px;
+    }
+
+    .contact-footer {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 70px;
+    }
+}
+
+/* =====================================================
+   REVEAL
+===================================================== */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible{
+    opacity:1;
+    transform:none;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1100px){
+
+    .hero-grid{
+        grid-template-columns:1fr;
+        padding-top:70px;
+    }
+
+    .hero-copy{
+        text-align:center;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .hero-stage{
+        height:550px;
+        margin-top:-20px;
+    }
+
+    .product-mac{
+        width:430px;
+        right:18%;
+    }
+
+    .gaming-pc{
+        width:180px;
+        height:350px;
+        right:3%;
+    }
+
+    .spec-card{
+        left:8%;
+    }
+
+    .performance-card{
+        left:7%;
+        bottom:90px;
+    }
+
+    .products-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .selector{
+        grid-template-columns:1fr;
+        gap:50px;
+    }
+
+    .trust-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .trust:nth-child(2){
+        border-right:0;
+    }
+
+    .trust:nth-child(-n+2){
+        border-bottom:1px solid var(--line);
+    }
+
+    .review-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-top{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .nav{
+        height:68px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .nav-actions .nav-icon:nth-child(1){
+        display:none;
+    }
+
+    .menu{
+        display:grid;
+    }
+
+    .hero{
+        padding-top:68px;
+    }
+
+    .hero-grid{
+        min-height:auto;
+        padding-top:70px;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .hero-description{
+        font-size:13px;
+    }
+
+    .hero-stage{
+        height:410px;
+        margin-top:20px;
+    }
+
+    .stage-floor{
+        width:380px;
+        height:380px;
+    }
+
+    .orbit{
+        width:380px;
+        height:380px;
+    }
+
+    .product-mac{
+        width:310px;
+        right:50px;
+        top:55px;
+    }
+
+    .gaming-pc{
+        width:125px;
+        height:250px;
+        right:5px;
+        bottom:35px;
+    }
+
+    .spec-card{
+        left:0;
+        top:100px;
+        transform:scale(.82);
+    }
+
+    .performance-card{
+        left:0;
+        bottom:40px;
+        transform:scale(.82);
+    }
+
+    .section{
+        padding:80px 0;
+    }
+
+    .section-head{
+        display:block;
+    }
+
+    .section-description{
+        margin-top:20px;
+    }
+
+    .category-grid{
+        grid-template-columns:1fr 1fr;
+        grid-template-rows:240px 240px 240px;
+    }
+
+    .category:first-child{
+        grid-column:span 2;
+        grid-row:span 1;
+    }
+
+    .products-grid{
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+    .product-image{
+        height:190px;
+    }
+
+    .product-info{
+        padding:16px;
+    }
+
+    .product-name{
+        font-size:13px;
+    }
+
+    .product-spec{
+        font-size:10px;
+    }
+
+    .trust{
+        padding:30px 18px;
+    }
+
+    .footer-top{
+        grid-template-columns:1fr 1fr;
+        gap:35px;
+    }
+
+    .footer-brand{
+        grid-column:span 2;
+    }
+
+    .footer-bottom{
+        display:block;
+        line-height:1.8;
+    }
+
+}
+
+@media(max-width:430px){
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .hero-stage{
+        transform:scale(.92);
+        margin-left:-15px;
+        width:calc(100% + 30px);
+    }
+
+    .products-grid{
+        grid-template-columns:1fr;
+    }
+
+    .product-image{
+        height:250px;
+    }
+
+    .category-grid{
+        display:grid;
+        grid-template-columns:1fr;
+        grid-template-rows:240px 240px 240px 240px;
+    }
+
+    .category:first-child{
+        grid-column:auto;
+    }
+
+    .trust-grid{
+        grid-template-columns:1fr;
+    }
+
+    .trust{
+        border-right:0!important;
+        border-bottom:1px solid var(--line);
+    }
+
+    .trust:last-child{
+        border-bottom:0;
+    }
+
+    .footer-top{
+        grid-template-columns:1fr;
+    }
+
+    .footer-brand{
+        grid-column:auto;
+    }
+
+}
+/* =========================================================
+   FINAL AB COMPUTER HERO VISUAL — COMPACT & PROPORTIONAL
+   Put this AFTER all other hero CSS
+========================================================= */
+
+.hero-stage{
+    height:420px !important;
+    overflow:hidden !important;
+    position:relative !important;
+    background:#fff !important;
+    border:1px solid #dfe3e8 !important;
+}
+
+
+/* GRID */
+
+.tech-grid{
+    opacity:.55 !important;
+    background-size:38px 38px !important;
+}
+
+
+/* SOFT GLOW */
+
+.hero-stage::before{
+    width:260px !important;
+    height:260px !important;
+    opacity:.65 !important;
+}
+
+
+/* =========================================================
+   RINGS
+========================================================= */
+
+.hero-stage .orbit-one{
+    width:310px !important;
+    height:310px !important;
+}
+
+.hero-stage .orbit-two{
+    width:235px !important;
+    height:235px !important;
+}
+
+.hero-stage .orbit-three{
+    width:165px !important;
+    height:165px !important;
+}
+
+
+/* =========================================================
+   CENTER AB COMPUTER
+========================================================= */
+
+.hero-stage .hero-core{
+    width:135px !important;
+    height:135px !important;
+
+    padding:22px !important;
+
+    background:#2b72ff !important;
+
+    box-shadow:
+        0 18px 40px rgba(43,114,255,.16) !important;
+}
+
+.hero-stage .hero-core span{
+    font-size:9px !important;
+    margin-bottom:7px !important;
+}
+
+.hero-stage .hero-core strong{
+    font-size:20px !important;
+}
+
+
+/* =========================================================
+   CATEGORY LABELS
+========================================================= */
+
+.hero-stage .hero-label{
+    min-width:105px !important;
+    height:42px !important;
+
+    padding:0 12px !important;
+
+    background:rgba(255,255,255,.96) !important;
+
+    border:1px solid #dfe3e8 !important;
+
+    color:#111 !important;
+
+    box-shadow:
+        0 8px 24px rgba(0,0,0,.07) !important;
+
+    font-size:10px !important;
+
+    backdrop-filter:blur(8px);
+}
+
+.hero-stage .hero-label span{
+    color:#7c8590 !important;
+}
+
+.hero-stage .hero-label strong{
+    color:#111 !important;
+}
+
+
+/* =========================================================
+   LABEL POSITIONS
+========================================================= */
+
+.hero-stage .label-one{
+    left:7% !important;
+    top:17% !important;
+}
+
+.hero-stage .label-two{
+    right:6% !important;
+    top:26% !important;
+}
+
+.hero-stage .label-three{
+    left:8% !important;
+    bottom:17% !important;
+}
+
+.hero-stage .label-four{
+    right:8% !important;
+    bottom:12% !important;
+}
+
+
+/* =========================================================
+   TECH CODE
+========================================================= */
+
+.hero-stage .hero-code{
+    right:15px !important;
+    bottom:13px !important;
+
+    font-size:9px !important;
+    color:#6682ad !important;
+}
+@media (max-width:1100px){
+
+    .hero-stage{
+        height:420px !important;
+    }
+
+    .hero-stage .orbit-one{
+        width:300px !important;
+        height:300px !important;
+    }
+
+    .hero-stage .orbit-two{
+        width:225px !important;
+        height:225px !important;
+    }
+
+    .hero-stage .orbit-three{
+        width:155px !important;
+        height:155px !important;
+    }
+
+    .hero-stage .hero-core{
+        width:130px !important;
+        height:130px !important;
+    }
+}
+</style>
+</head>
+
+<body>
+   <header class="nav" id="nav">
+  <a class="logo" href="#home">AB COMPUTER<span>.</span></a>
+  <nav class="links">
+    <a href="#categories">Categories</a>
+    <a href="#shop">Shop</a>
+    <a href="#builder">Rig Builder</a>
+    <a href="#About">About</a>
+    <a href="#contact">Support</a>
+  </nav>
+  <a class="nav-cta" href="#contact">CALL NOW ↗</a>
+  <button class="menu" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+</header>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<nav class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+  <a href="#shop">Shop</a>
+  <a href="#categories">Categories</a>
+  <a href="#builder">Rig Builder</a>
+  <a href="#Contact">Support</a>
+  <a href="#About">About</a>
+  <a href="#Contact" class="nav-cta" style="text-align:center;margin-top:10px">CALL NOW ↗</a>
+</nav>
+
+<main id="home">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Premium Technology</div>
+      <h1>Power meets <br><span class="outline">precision.</span></h1>
+      <p class="hero-copy">
+        Premium Macs, high-performance gaming PCs, laptops and carefully selected accessories — engineered for the way you work, create and play.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#shop">EXPLORE COLLECTION ↗</a>
+        <a class="btn secondary" href="#builder">BUILD YOUR PC</a>
+      </div>
+    </div>
+
+    <div class="visual" aria-label="AB Computer creative technology visual">
+      <span class="visual-label">AB computer</span>
+      <div class="orbit"></div>
+      <div class="core">ab<br>computers</div>
+      <div class="float f1">01 /  MAC</div>
+      <div class="float f2">02 / GAMING</div>
+      <div class="float f3">03 / ACCESSORIES</div>
+      <div class="float f4">04 / LAPTOP</div>
+      <span class="number">AB—001</span>
+    </div>
+  </section>
+
+  <div class="ticker" id="#">
+    <div class="ticker-track">
+       <span>PREMIUM COMPUTER STORE</span><b>✦</b>
+      <span>GENUINE HARDWARE</span><b>✦</b>
+      <span>TRUSTED COMPUTER SHOP</span><b>✦</b>
+      <span>MAC · GAMING PC · LAPTOPS</span><b>✦</b>
+      <span>EXPERT SETUP & SUPPORT</span><b>✦</b>
+      <span>LOCAL WARRANTY</span><b>✦</b>
+      <span>PREMIUM COMPUTER STORE</span><b>✦</b>
+      <span>GENUINE HARDWARE</span><b>✦</b>
+      <span>TRUSTED COMPUTER SHOP</span><b>✦</b>
+      <span>MAC · GAMING PC · LAPTOPS</span><b>✦</b>
+      <span>EXPERT SETUP & SUPPORT</span><b>✦</b>
+      <span>LOCAL WARRANTY</span><b>✦</b>
+    </div>
+  </div> 
+
+<!-- =====================================================
+     CATEGORIES
+===================================================== -->
+
+<section class="categories" id="categories">
+
+    <div class="section">
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="section-label">
+                    Explore
+                </div>
+
+                <h2 class="section-title">
+                    Built for every<br>
+                    kind of power.
+                </h2>
+
+            </div>
+
+            <p class="section-description">
+                From Apple's precision to extreme gaming performance,
+                find the hardware built around your workflow.
+            </p>
+
+        </div>
+
+
+        <div class="category-grid reveal">
+
+            <a href="#shop" class="category">
+
+                <div class="category-visual image-visual">
+    <img src="mac.png" alt="Mac / Apple" loading="lazy">
+</div>
+
+                <div class="category-content">
+                    <h3>Mac / Apple</h3>
+                    <p>MacBook Air · MacBook Pro · iMac</p>
+                </div>
+
+                <div class="category-arrow">↗</div>
+
+            </a>
+
+
+            <a href="#shop" class="category">
+
+                <div class="category-visual image-visual">
+    <img src="pc.png" alt="Gaming PC" loading="lazy">
+</div>
+
+                <div class="category-content">
+                    <h3>Gaming PC</h3>
+                    <p>Built for extreme performance</p>
+                </div>
+
+                <div class="category-arrow">↗</div>
+
+            </a>
+
+
+            <a href="#shop" class="category">
+
+                <div class="category-visual image-visual">
+    <img src="laptop.png" alt="Laptop" loading="lazy">
+</div>
+
+                <div class="category-content">
+                    <h3>Laptops</h3>
+                    <p>Work · Study · Creation</p>
+                </div>
+
+                <div class="category-arrow">↗</div>
+
+            </a>
+
+
+            <a href="#shop" class="category">
+
+                <div class="category-visual image-visual">
+    <img src="keyboard.png" alt="Computer Accessories" loading="lazy">
+</div>
+
+                <div class="category-content">
+                    <h3>Accessories</h3>
+                    <p>Keyboards · Mice · Displays</p>
+                </div>
+
+                <div class="category-arrow">↗</div>
+
+            </a>
+
+
+            <a href="#shop" class="category">
+
+                <div class="category-visual image-visual">
+    <img src="monitor.png" alt="Monitors and Docks" loading="lazy">
+</div>
+
+                <div class="category-content">
+                    <h3>Monitors & Docks</h3>
+                    <p>Complete your workspace</p>
+                </div>
+
+                <div class="category-arrow">↗</div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FEATURED PRODUCTS
+===================================================== -->
+
+<section class="section" id="shop">
+
+    <div class="section-head reveal">
+
+        <div>
+
+            <div class="section-label">
+                Featured
+            </div>
+
+            <h2 class="section-title">
+                The latest gear.
+            </h2>
+
+        </div>
+
+        <p class="section-description">
+            Curated hardware selected for performance,
+            reliability and everyday usability.
+        </p>
+
+    </div>
+
+
+    <div class="products-grid reveal">
+
+        <article class="product">
+
+            <div class="product-image">
+                <img class="product-shape" src="laptop.png" alt="MacBook Pro">
+            </div>
+
+            <div class="product-info">
+
+                <div class="product-category">
+                    Apple
+                </div>
+
+                <div class="product-name">
+                    MacBook Pro
+                </div>
+
+                <div class="product-spec">
+                    Apple Silicon · Pro Performance · Retina Display
+                </div>
+
+                <div class="product-bottom">
+
+                    <div class="product-price">
+                        Contact for price
+                    </div>
+
+                    <button class="add contact-add" aria-label="Contact AB Computer about MacBook Pro" title="Contact AB Computer">↗</button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="product">
+
+            <div class="product-image">
+                <img class="product-shape" src="pc.png" alt="AB Performance X gaming tower">
+            </div>
+
+            <div class="product-info">
+
+                <div class="product-category">
+                    Gaming
+                </div>
+
+                <div class="product-name">
+                    AB Performance X
+                </div>
+
+                <div class="product-spec">
+                    RTX Graphics · High Refresh Gaming · RGB
+                </div>
+
+                <div class="product-bottom">
+
+                    <div class="product-price">
+                        Contact for price
+                    </div>
+
+                    <button class="add contact-add" aria-label="Contact AB Computer about AB Performance X" title="Contact AB Computer">↗</button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="product">
+
+            <div class="product-image">
+                <img class="product-shape" src="monitor.png" alt="Performance Monitor">
+            </div>
+
+            <div class="product-info">
+
+                <div class="product-category">
+                    Display
+                </div>
+
+                <div class="product-name">
+                    Performance Monitor
+                </div>
+
+                <div class="product-spec">
+                    High Refresh · Ultra Sharp · Adaptive Sync
+                </div>
+
+                <div class="product-bottom">
+
+                    <div class="product-price">
+                        Contact for price
+                    </div>
+
+                    <button class="add contact-add" aria-label="Contact AB Computer about Performance Monitor" title="Contact AB Computer">↗</button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="product">
+
+            <div class="product-image">
+                <img class="product-shape" src="keyboard.png" alt="Mechanical Keyboard">
+            </div>
+
+            <div class="product-info">
+
+                <div class="product-category">
+                    Accessories
+                </div>
+
+                <div class="product-name">
+                    Mechanical Keyboard
+                </div>
+
+                <div class="product-spec">
+                    Precision switches · Wireless · RGB
+                </div>
+
+                <div class="product-bottom">
+
+                    <div class="product-price">
+                        Contact for price
+                    </div>
+
+                    <button class="add contact-add" aria-label="Contact AB Computer about Mechanical Keyboard" title="Contact AB Computer">↗</button>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CHOOSE YOUR RIG
+===================================================== -->
+
+<section class="selector-section" id="builder">
+
+    <div class="section">
+
+        <div class="selector">
+
+            <div class="selector-copy reveal">
+
+                <div class="section-label">
+                    Smart Selection
+                </div>
+
+                <h2 class="section-title">
+                    Don't know what
+                    you need?
+                </h2>
+
+                <p>
+                    Tell us how you plan to use your machine.
+                    AB Computer will help you find the right
+                    performance level without paying for hardware
+                    you don't need.
+                </p>
+
+                <div class="steps">
+                    <div class="step active"></div>
+                    <div class="step"></div>
+                    <div class="step"></div>
+                </div>
+
+            </div>
+
+
+            <div class="selector-box reveal">
+
+                <div class="question" id="rigQuestion">
+                    What's your primary use?
+                </div>
+
+                <div class="options" id="rigOptions">
+
+                    <div class="option selected" data-value="gaming">
+                        <strong>Gaming</strong>
+                        <span>FPS · AAA · Competitive</span>
+                    </div>
+
+                    <div class="option" data-value="creation">
+                        <strong>Content Creation</strong>
+                        <span>Video · 3D · Design</span>
+                    </div>
+
+                    <div class="option" data-value="work">
+                        <strong>Work & Study</strong>
+                        <span>Office · Coding · School</span>
+                    </div>
+
+                </div>
+
+                <div class="selector-result">
+                    <small id="resultLabel">Choose your use</small>
+                    <strong id="result">Gaming</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =====================================================
+     TRUST
+===================================================== -->
+
+<section class="section" id="About">
+
+    <div class="section-head reveal">
+
+        <div>
+
+            <div class="section-label">
+                Why AB Computer
+            </div>
+
+            <h2 class="section-title">
+                Hardware you can<br>
+                trust.
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="trust-grid reveal">
+
+        <div class="trust">
+
+            <div class="trust-icon">✓</div>
+
+            <h3>100% Genuine Hardware</h3>
+
+            <p>
+                Authentic products sourced from trusted
+                hardware channels.
+            </p>
+
+        </div>
+
+
+        <div class="trust">
+
+            <div class="trust-icon">◈</div>
+
+            <h3>Local Warranty</h3>
+
+            <p>
+                Warranty support designed to give you
+                confidence after purchase.
+            </p>
+
+        </div>
+
+
+        <div class="trust">
+
+            <div class="trust-icon">⌁</div>
+
+            <h3>Expert Setup</h3>
+
+            <p>
+                Get help configuring your system,
+                peripherals and software.
+            </p>
+
+        </div>
+
+
+        <div class="trust">
+
+            <div class="trust-icon">→</div>
+
+            <h3>Fast Delivery</h3>
+
+            <p>
+                Convenient delivery and in-store pickup
+                options for local customers.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     REVIEWS
+===================================================== -->
+
+<section class="reviews">
+
+    <div class="section">
+
+        <div class="section-head reveal">
+
+            <div>
+
+                <div class="section-label">
+                    Community
+                </div>
+
+                <h2 class="section-title">
+                    Built for people<br>
+                    who care.
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="review-grid reveal">
+
+            <article class="review">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "The entire experience felt different from
+                    buying from a normal computer shop. The setup
+                    was clean, professional and exactly what I needed."
+                </p>
+
+                <div class="reviewer">
+
+                    <div class="avatar"></div>
+
+                    <div>
+                        <strong>Verified Customer</strong>
+                        <span>Creative Professional</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="review">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "My gaming setup came out exactly how I imagined.
+                    The performance is incredible."
+                </p>
+
+                <div class="reviewer">
+
+                    <div class="avatar"></div>
+
+                    <div>
+                        <strong>Verified Customer</strong>
+                        <span>Gaming Setup</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="review">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "Great advice before buying. They helped me avoid
+                    spending money on components I didn't need."
+                </p>
+
+                <div class="reviewer">
+
+                    <div class="avatar"></div>
+
+                    <div>
+                        <strong>Verified Customer</strong>
+                        <span>Developer</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section class="contact" id="contact">
+
+    <div class="contact-heading">
+        <span class="section-tag">CONTACT</span>
+
+        <h2>
+            VISIT US.
+        </h2>
+
+        <p>
+             Have a question about a Mac, gaming PC, laptop or accessories?
+            Talk to the AB Computer team and let us help you find the right setup.
+        </p>
+    </div>
+
+
+    <div class="contact-layout">
+
+        <!-- CONTACT INFORMATION -->
+        <div class="contact-info">
+
+            <div class="contact-location">
+
+                <span class="contact-index">01</span>
+
+                <div>
+                    <span class="contact-label">BRANCH</span>
+
+                    <h3>AB COMPUTER</h3>
+
+                    <p>
+                        AB Computer<br>Addis Ababa / Ethiopia
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="contact-details">
+
+                <a href="tel:+251944293991" class="contact-item">
+
+                    <span class="contact-icon">↗</span>
+
+                    <div>
+                        <span>PHONE</span>
+                        <strong>+251 944293991</strong>
+                    </div>
+
+                </a>
+
+
+               <a
+    href="https://www.tiktok.com/@abcomputerrr"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="contact-item"
+>
+    <span class="contact-icon">♪</span>
+
+    <div>
+        <span>TIKTOK</span>
+        <strong>ab computer & accessories</strong>
+    </div>
+</a>
+
+
+                <div class="contact-item location-item">
+
+                    <span class="contact-icon">⌖</span>
+
+                    <div>
+                        <span>LOCATION</span>
+
+                        <strong>Addis Ababa / Ethiopia
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAP -->
+        <div class="contact-map">
+
+            <div class="map-top">
+                <span>AB COMPUTER/ LOCATION</span>
+                <span>ADDIS ABABA / ETHIOPIA</span>
+            </div>
+
+            <div class="map-frame">
+
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.7104460347573!2d38.786962599999995!3d8.998768899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b85f863842f4d%3A0xf78e08bc011ef687!2sAB%20computer!5e0!3m2!1sen!2set!4v1787324974900!5m2!1sen!2set" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+
+                <div class="map-label">
+                    <span class="map-dot"></span>
+                    ab computer
+                </div>
+
+            </div>
+
+            <div class="map-address">
+
+                <div>
+                    <span>VISIT US</span>
+                    <strong>Addis Ababa</strong>
+                </div>
+
+                <div>
+                    <span>AB Computer</span>
+                    <strong>Addis Ababa / Ethiopia</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="contact-footer">
+        <span>AB COMPUTER</span>
+        <span>ADDIS ABABA / ETHIOPIA</span>
+        <span>AB—CONTACT_01</span>
+    </div>
+
+</section>
+</main>
+
+<footer id="contact" style="padding:45px 5vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#9A958B;font-size:.75rem">
+  <span>AB COMPUTER © 2026</span>
+  <span>find all kind of tech</span>
+</footer>
+<script>
+
+/* =====================================================
+   NAV SCROLL BLUR
+===================================================== */
+
+const navEl = document.getElementById("nav");
+
+function updateNavOnScroll(){
+    if(window.scrollY > 40){
+        navEl.classList.add("scrolled");
+    } else {
+        navEl.classList.remove("scrolled");
+    }
+}
+
+updateNavOnScroll();
+window.addEventListener("scroll", updateNavOnScroll, { passive:true });
+
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+const mobileOverlay = document.getElementById("mobileOverlay");
+const mobileClose = document.getElementById("mobileClose");
+
+function openMobileMenu(){
+    mobileMenu.classList.add("open");
+    mobileOverlay.classList.add("open");
+    menuToggle.setAttribute("aria-expanded","true");
+    document.body.style.overflow = "hidden";
+}
+
+function closeMobileMenu(){
+    mobileMenu.classList.remove("open");
+    mobileOverlay.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded","false");
+    document.body.style.overflow = "";
+}
+
+menuToggle.addEventListener("click", openMobileMenu);
+mobileClose.addEventListener("click", closeMobileMenu);
+mobileOverlay.addEventListener("click", closeMobileMenu);
+
+mobileMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMobileMenu);
+});
+
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+
+const observer = new IntersectionObserver(
+    entries => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add("visible");
+
+            }
+
+        });
+
+    },
+    {
+        threshold:.12
+    }
+);
+
+document
+    .querySelectorAll(".reveal")
+    .forEach(el => observer.observe(el));
+
+
+/* =====================================================
+   SMART RIG BUILDER
+===================================================== */
+
+const rigQuestion = document.getElementById("rigQuestion");
+const rigOptions = document.getElementById("rigOptions");
+const result = document.getElementById("result");
+const resultLabel = document.getElementById("resultLabel");
+const steps = document.querySelectorAll(".steps .step");
+
+const rigSteps = [
+    {
+        question: "What's your primary use?",
+        label: "Choose your use",
+        options: [
+            ["gaming", "Gaming", "FPS · AAA · Competitive"],
+            ["creation", "Content Creation", "Video · 3D · Design"],
+            ["work", "Work & Study", "Office · Coding · School"]
+        ]
+    },
+    {
+        question: "What's your performance level?",
+        label: "Choose your level",
+        options: [
+            ["entry", "Essential", "Great value · Everyday performance"],
+            ["performance", "Performance", "Strong · Fast · Future-ready"],
+            ["high", "High-End", "Maximum performance · No compromises"]
+        ]
+    },
+    {
+        question: "What matters most to you?",
+        label: "Choose your target",
+        options: [
+            ["1080p", "1080p", "Smooth gaming · Competitive FPS"],
+            ["1440p", "1440p", "High detail · High refresh rate"],
+            ["4k", "4K", "Maximum detail · Premium experience"]
+        ]
+    }
+];
+
+let rigAnswers = { use: "gaming", level: null, target: null };
+let rigStep = 0;
+
+function updateRigSteps(){
+    steps.forEach((step, index) => {
+        step.classList.toggle("active", index === rigStep);
+    });
+}
+
+function renderRigStep(){
+    const current = rigSteps[rigStep];
+    rigQuestion.textContent = current.question;
+    resultLabel.textContent = current.label;
+    result.textContent = rigStep === 0 ? "Gaming" : "Choose";
+
+    rigOptions.innerHTML = current.options.map((item, index) => `
+        <div class="option${index === 0 ? " selected" : ""}" data-value="${item[0]}">
+            <strong>${item[1]}</strong>
+            <span>${item[2]}</span>
+        </div>
+    `).join("");
+
+    rigOptions.querySelectorAll(".option").forEach(option => {
+        option.addEventListener("click", () => {
+            rigOptions.querySelectorAll(".option").forEach(item => item.classList.remove("selected"));
+            option.classList.add("selected");
+
+            const value = option.dataset.value;
+            if(rigStep === 0) rigAnswers.use = value;
+            if(rigStep === 1) rigAnswers.level = value;
+            if(rigStep === 2) rigAnswers.target = value;
+
+            if(rigStep < rigSteps.length - 1){
+                rigStep++;
+                updateRigSteps();
+                setTimeout(renderRigStep, 180);
+            } else {
+                showRigRecommendation();
+            }
+        });
+    });
+}
+
+function showRigRecommendation(){
+    const { use, level, target } = rigAnswers;
+    let recommendation = "Balanced Performance PC";
+
+    if(use === "gaming"){
+        if(level === "entry") recommendation = target === "4k" ? "1440p Gaming PC" : "1080p Gaming PC";
+        if(level === "performance") recommendation = target === "4k" ? "4K Performance Gaming PC" : "1440p Performance Gaming PC";
+        if(level === "high") recommendation = "Ultimate 4K Gaming PC";
+    }
+
+    if(use === "creation"){
+        if(level === "entry") recommendation = "Creator PC";
+        if(level === "performance") recommendation = "Pro Creator PC";
+        if(level === "high") recommendation = "High-End Creator Workstation";
+    }
+
+    if(use === "work"){
+        if(level === "entry") recommendation = "Essential Office PC";
+        if(level === "performance") recommendation = "Productivity & Coding PC";
+        if(level === "high") recommendation = "High-End Workstation";
+    }
+
+    resultLabel.textContent = "Recommended build";
+    result.textContent = recommendation;
+    steps.forEach(step => step.classList.add("active"));
+
+    result.animate(
+        [{ opacity: .35, transform: "translateY(4px)" }, { opacity: 1, transform: "translateY(0)" }],
+        { duration: 300, easing: "ease-out" }
+    );
+}
+
+updateRigSteps();
+renderRigStep();
+
+
+/* =====================================================
+   ADD-TO-INQUIRY BUTTONS
+===================================================== */
+
+document.querySelectorAll(".contact-add").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const product = btn.closest(".product")?.querySelector(".product-name")?.textContent.trim() || "this product";
+        const contact = document.getElementById("Contact");
+        if(contact){
+            contact.scrollIntoView({ behavior: "smooth", block: "start" });
+            setTimeout(() => {
+                const message = document.querySelector("#Contact .cta-content p");
+                if(message){
+                    message.textContent = `Interested in ${product}? Talk to AB Computer.`;
+                }
+            }, 350);
+        }
+    });
+});
+
+
+/* =====================================================
+   BUTTON MICRO INTERACTION
+===================================================== */
+
+document.querySelectorAll(".btn").forEach(btn => {
+
+    btn.addEventListener("mouseenter", () => {
+        btn.style.transform = "translateY(-3px)";
+    });
+
+    btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+    });
+
+});
+
+</script>
+
+</body>
+</html>
